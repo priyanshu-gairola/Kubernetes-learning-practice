@@ -6,7 +6,7 @@ metadata:
   namespace : nginx-namespace
 
 spec:
-  replicas: 2
+  replicas: 5
   selector:
     matchLabels:
       app: django
@@ -40,3 +40,9 @@ spec:
           httpGet: 
             path: /
             port: 8000
+      
+      tolerations:
+      - key: "testing"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
