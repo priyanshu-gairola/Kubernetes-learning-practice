@@ -1,0 +1,42 @@
+kind : Deployment
+apiVersion : apps/v1
+
+metadata:
+  name : django-deployment
+  namespace : nginx-namespace
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: django
+  template:
+    metadata:
+      labels:
+        app: django
+    spec:
+      containers:
+      - name: app-pod
+        image: priyanshugairola/notes-app
+        ports:
+        - containerPort: 8000
+
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+
+        readinessProbe:
+          httpGet: 
+            path: /
+            port: 8000
