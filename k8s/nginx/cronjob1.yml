@@ -1,0 +1,35 @@
+kind : CronJob
+apiVersion: batch/v1
+metadata:
+  name: nginx-cronjob-n
+  namespace: nginx-namespace
+spec:
+  schedule: "*/1 * * * *"         #every minute its running
+  jobTemplate:
+    spec:
+      completions: 1
+      parallelism: 1
+      template:
+        metadata:
+          name: minute-bkp-cronjob
+          labels:
+            app: batch-cronjob
+        spec:
+          containers:
+          - name: batch-container
+            image: busybox:latest
+            command: 
+            -sh
+            -c
+            - >
+              echo "Hello Priyanshu, bkp satrted" ;
+              mkdir -p /backups &&
+              mkdir -p /dtaa &&
+              cp -r /data/* /backups/ &&
+              echo "Backup completed successfully!" ;
+
+            volumeMounts:
+            - name: backup-volume
+              mountPath: /backups
+            - containerPort: 80
+          restartPolicy: "Never"

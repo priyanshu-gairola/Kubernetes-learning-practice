@@ -1,0 +1,24 @@
+kind : CronJob
+apiVersion: batch/v1
+metadata:
+  name: nginx-cronjob
+  namespace: nginx-namespace
+spec:
+  schedule: "*/1 * * * *"         #every minute its running
+  jobTemplate:
+    spec:
+      completions: 1
+      parallelism: 1
+      template:
+        metadata:
+          name: minute-bkp-cronjob
+          labels:
+            app: batch-cronjob
+        spec:
+          containers:
+          - name: batch-container
+            image: busybox:latest
+            command: ["sh", "-c", "echo Hello Priyanshu!"]
+            ports:
+            - containerPort: 80
+          restartPolicy: "Never"
