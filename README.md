@@ -188,5 +188,3 @@ Special thanks to the creator for providing an excellent beginner-to-intermediat
 # ⭐ If you found this repository helpful
 
 Feel free to star ⭐ the repository and use it as a reference while learning Kubernetes.
-
-Happy Learning! 🚀
